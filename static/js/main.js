@@ -679,6 +679,7 @@
     });
     // Show the corresponding work for marked bars and task comparisons.
     var ICON = {
+      'WB-WAM': 'affil/tsinghua.png', 'RAX (32)': 'prior/rax.svg', 'Drill (32)': 'prior/drill.svg',
       'RLC': 'prior/rlc.svg', 'VPP2': 'prior/vpp2.svg',
       'Drill': 'prior/drill.svg', 'RAX': 'prior/rax.svg', 'SelfWAM': 'prior/selfwam.svg', 'MotuBrain': 'prior/motubrain.webp', 'AIM': 'prior/aim.webp',
       'G0.5': 'prior/g05.webp', 'HoloBrain-0': 'prior/holobrain.webp',

@@ -807,3 +807,17 @@ td b { font-weight: 700; }
   .ltime__scene { width: 68px; height: 42.8px; }
 }
 @media (max-width: 360px) { .ltime__clock span { display: none; } }
+
+/* HumanoidArena benchmark tabs */
+#humanoidarena { grid-column: 1 / -1; scroll-margin-top: 9rem; }
+#humanoidarena-overview { scroll-margin-top: 14rem; }
+#by-humanoidarena .is-rax{background:linear-gradient(180deg,#2e72af,#00a2a2 56%,#87cfc9)}
+#by-humanoidarena {--head:78px;--h:245px;min-height:calc(var(--head) + var(--h) + 22px)}
+#by-humanoidarena .vs__plot {padding-inline:0; min-width:300px; --gap:clamp(3px,1vw,14px)}
+#by-humanoidarena .vs__plot li i {width:min(78%,60px)}
+#by-humanoidarena .vs__plot li b {font-size:clamp(.74rem,1.4vw,.94rem)}
+#by-humanoidarena .vs__plot li .is-drill b {font-size:clamp(.8rem,1.6vw,1.05rem)}
+@media(max-width:650px){#by-humanoidarena{--h:180px;--head:72px}}
+#vs-humanoidarena .vs__plot{min-width:640px;--gap:12px}
+#vs-humanoidarena .vs__plot span{font-size:.86rem}
+@media(max-width:600px){#vs-humanoidarena .vs__plot span{font-size:.76rem}#humanoidarena-overview{flex-basis:100%}}
