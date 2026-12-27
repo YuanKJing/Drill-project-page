@@ -678,22 +678,57 @@
       });
     });
     // Show the corresponding work for marked bars and task comparisons.
-    var ICON = {
-      'Drill': 'prior/drill.svg', 'RAX': 'prior/rax.svg', 'SelfWAM': 'prior/selfwam.svg', 'MotuBrain': 'prior/motubrain.webp', 'AIM': 'prior/aim.webp',
-      'G0.5': 'prior/g05.webp', 'HoloBrain-0': 'prior/holobrain.webp',
-      'ImageWAM': 'affil/sjtu.png', 'Fast-WAM': 'affil/tsinghua.png', 'X-WAM': 'affil/tsinghua.png'
-    };
-    Object.keys(ICON).forEach(function (k) { var m = new Image(); m.alt = ''; m.src = 'static/images/' + ICON[k]; ICON[k] = m; });
+    // Baseline marks follow robot-agent-exploration.com/figures/logos/ and its
+    // baselines/ directory. PatchWAM uses the Westlake University favicon.
+    // Wordmarks use a fixed width so a late image load cannot shift the pointer.
+    var ICON = {};
+    function mark(names, file, width, invert) {
+      var img = new Image();
+      img.alt = '';
+      img.src = 'static/images/' + file;
+      if (width) {
+        img.className = 'vs__wordmark';
+        img.style.width = width + 'px';
+      }
+      if (invert) img.style.filter = 'brightness(0)';
+      names.forEach(function (name) { ICON[name] = img; });
+    }
+    mark(['Drill'], 'prior/drill.svg');
+    mark(['RAX'], 'prior/rax.svg');
+    mark(['RLC'], 'prior/rlc.svg');
+    mark(['VPP2'], 'prior/vpp2.svg');
+    mark(['SelfWAM'], 'prior/selfwam.svg');
+    mark(['MotuBrain'], 'prior/motubrain.webp');
+    mark(['AIM'], 'prior/aim.webp');
+    mark(['G0.5'], 'prior/g05.webp');
+    mark(['HoloBrain-0'], 'prior/holobrain.webp');
+    mark(['ImageWAM'], 'affil/sjtu.png');
+    mark(['Fast-WAM', 'X-WAM', 'X-VLA'], 'affil/tsinghua.png');
+    mark(['PatchWAM'], 'prior/westlake.png');
+    mark(['ME-Dex'], 'prior/li_auto.svg', 85);
+    mark(['PointWAM'], 'prior/postech.svg', 126);
+    mark(['π0', 'π0.5'], 'prior/physical_intelligence.svg');
+    mark(['DECO'], 'prior/xyz_embodied_ai.png', 87, true);
+    mark(['GR00T N1.5', 'GR00T N1.6', 'Cosmos Policy'], 'prior/nvidia.svg', 87);
+    mark(['DP-T', 'DP-C'], 'prior/columbia.svg', 110);
+    mark(['ACT', 'OpenVLA', 'OpenVLA-OFT'], 'prior/stanford.svg');
     var tip = document.createElement('div');
     tip.className = 'vs__tip'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip);
-    var hideTip = function () { tip.classList.remove('is-on'); };
+    var currentBar = null;
+    var hideTip = function () { currentBar = null; tip.classList.remove('is-on'); };
     var showTip = function (target) {
       var li = target.closest('li');
-      var work = li.closest('.vs__plot--works') && $('a', li);
-      var who = target.dataset.work || (work || $('em', li)).textContent, name = document.createElement('span');
-      name.textContent = who; tip.textContent = '';
-      if (work) tip.appendChild($('img', work).cloneNode());
-      else if (ICON[who]) tip.appendChild(ICON[who]);
+      currentBar = target;
+      var who = target.dataset.work || $('a, em', li).textContent;
+      var name = document.createElement('span');
+      if (who.charAt(0) === 'π') {
+        name.textContent = 'π';
+        var sub = document.createElement('sub');
+        sub.textContent = who.slice(1);
+        name.appendChild(sub);
+      } else name.textContent = who;
+      tip.textContent = '';
+      if (ICON[who]) tip.appendChild(ICON[who]);
       tip.appendChild(name);
       var o = box.getBoundingClientRect(), w = tip.offsetWidth;
       // the bars may still be growing, so the card sits above where the taller one will end, value included
@@ -701,7 +736,7 @@
       var top = $('div', li).getBoundingClientRect().bottom - parseFloat(getComputedStyle(li).getPropertyValue('--h')) * tall / 100 - 18;
       var g = (target.dataset.work ? target : $('i', li)).getBoundingClientRect(), mid = g.left + g.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
       tip.style.left = left + 'px';
-      tip.style.top = (top - o.top - tip.offsetHeight - 11) + 'px';
+      tip.style.top = (top - o.top - tip.offsetHeight - (target.matches('a[data-work]') ? 17 : 11)) + 'px';
       tip.style.setProperty('--arrow', Math.max(14, Math.min(w - 14, mid - left)) + 'px');
       tip.classList.add('is-on');
     };
@@ -710,7 +745,18 @@
       var show = function () { showTip(target); };
       target.addEventListener('mouseenter', show);
       target.addEventListener('mouseleave', hideTip);
-      target.addEventListener('click', show);
+      // A first tap previews a paper. A second tap follows the citation.
+      if (target.matches('a[data-work]')) {
+        var preview = false;
+        target.addEventListener('pointerdown', function (e) {
+          preview = e.pointerType === 'touch' && currentBar !== target;
+        });
+        target.addEventListener('click', function (e) {
+          if (preview && e.detail) e.preventDefault();
+          preview = false;
+          show();
+        });
+      } else target.addEventListener('click', show);
       target.addEventListener('focusin', show);
       target.addEventListener('focusout', hideTip);
     });
