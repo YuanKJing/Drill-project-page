@@ -687,12 +687,10 @@
     Object.keys(ICON).forEach(function (k) { var m = new Image(); m.alt = ''; m.src = 'static/images/' + ICON[k]; ICON[k] = m; });
     var tip = document.createElement('div');
     tip.className = 'vs__tip'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip);
-    var currentBar = null;
-    var hideTip = function () { currentBar = null; tip.classList.remove('is-on'); };
+    var hideTip = function () { tip.classList.remove('is-on'); };
     var showTip = function (target) {
       var li = target.closest('li');
-      currentBar = target;
-      var who = target.dataset.work || $('a, em', li).textContent;
+      var who = target.dataset.work || $('em', li).textContent;
       var name = document.createElement('span');
       name.textContent = who;
       tip.textContent = '';
@@ -704,7 +702,7 @@
       var top = $('div', li).getBoundingClientRect().bottom - parseFloat(getComputedStyle(li).getPropertyValue('--h')) * tall / 100 - 18;
       var g = (target.dataset.work ? target : $('i', li)).getBoundingClientRect(), mid = g.left + g.width / 2 - o.left, left = Math.max(10, Math.min(o.width - w - 10, mid - w / 2));
       tip.style.left = left + 'px';
-      tip.style.top = (top - o.top - tip.offsetHeight - (target.matches('a[data-work]') ? 17 : 11)) + 'px';
+      tip.style.top = (top - o.top - tip.offsetHeight - (li.closest('.vs__plot--works') ? 17 : 11)) + 'px';
       tip.style.setProperty('--arrow', Math.max(14, Math.min(w - 14, mid - left)) + 'px');
       tip.classList.add('is-on');
     };
@@ -713,18 +711,7 @@
       var show = function () { showTip(target); };
       target.addEventListener('mouseenter', show);
       target.addEventListener('mouseleave', hideTip);
-      // A first tap previews a paper. A second tap follows the citation.
-      if (target.matches('a[data-work]')) {
-        var preview = false;
-        target.addEventListener('pointerdown', function (e) {
-          preview = e.pointerType === 'touch' && currentBar !== target;
-        });
-        target.addEventListener('click', function (e) {
-          if (preview && e.detail) e.preventDefault();
-          preview = false;
-          show();
-        });
-      } else target.addEventListener('click', show);
+      target.addEventListener('click', show);
       target.addEventListener('focusin', show);
       target.addEventListener('focusout', hideTip);
     });
@@ -739,9 +726,6 @@
       if (tab.matches('.vs__sub')) $('button[aria-controls="vs-overview"]', box).click();
       tab.click();
     };
-    $('#by-robodojo a[href="#robodojo"]', box).addEventListener('click', function () {
-      if (location.hash === '#robodojo') openBenchmark();
-    });
     addEventListener('hashchange', openBenchmark);
     openBenchmark();
     if (calm || !('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
