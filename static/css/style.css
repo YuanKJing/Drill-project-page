@@ -379,12 +379,9 @@ td b { font-weight: 700; }
 #vs-robodojo .vs__plot { min-width: 710px; --gap: 12px; }
 #vs-robodojo .vs__plot span { text-wrap: balance; font-size: .81rem; letter-spacing: -.01em; margin-inline: -4px; }
 .vs__plot [data-work] { cursor: help; }
-#vs-overview { --head: 78px; }
 #vs-overview a[data-work] { position: absolute; inset: 0; display: block; border-radius: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #vs-overview a[data-work]:focus-visible { outline: 2px solid var(--drill); outline-offset: 3px; }
-#vs-overview .vs__plot:not(:has(i:hover, .is-me a:hover)) li { opacity: 1; }
-.vs__tip img.vs__wordmark { border-radius: 0; }
-.vs__tip sub { font-size: .72em; line-height: 0; }
+.vs__plot--works:not(:has(i:hover, .is-me a:hover)) li { opacity: 1; }
 @media (max-width: 840px) {
   #vs-robodojo .vs__plot { min-width: 648px; --gap: 8px; }
   #vs-robodojo .vs__plot span { font-size: .76rem; }
@@ -393,7 +390,7 @@ td b { font-weight: 700; }
 :is(#vs-robocasa365, #vs-robocasa-gr1) .vs__plot { min-width: 576px; --gap: 12px; }
 :is(#vs-robocasa365, #vs-robocasa-gr1) .vs__plot span { text-wrap: balance; font-size: .84rem; }
 #behavior-1k-overview, #robodojo-overview { scroll-margin-top: 11rem; }
-#by-behavior, #by-robodojo { --h: 240px; position: relative; }
+#by-behavior, #by-robodojo { --head: 78px; --h: 240px; position: relative; }
 .vs__scope { position: absolute; z-index: 1; top: 12px; left: 14px; font-size: .82rem; line-height: 1.6; color: var(--mute); pointer-events: none; }
 .vs__scope strong { display: block; color: var(--ink); font: 700 1.08rem/1.4 var(--tight); }
 .vs__plot--works { padding-inline: max(0px, (100% - 720px) / 2); pointer-events: none; }
@@ -490,10 +487,9 @@ td b { font-weight: 700; }
   .embed__scroll th, .embed__scroll td { padding-inline: 4px; }
   .embed__scroll tr > :first-child { padding-left: 0; }
   .vs { --h: 200px; }
-  #vs-overview { --head: 72px; }
-  .vs__tip { font-size: .89rem; padding: .5em .7em; }
   .vs__legend + .vs__panel { --h: 172px; --head: 62px; }
   .vs__subs { gap: 0; }
+  .vs:has(#vs-overview:not([hidden])) .vs__tip { font-size: .89rem; padding: .5em .7em; }
   #by-behavior, #by-robodojo { --h: 192px; --head: 76px; }
   .vs__scope { position: static; text-align: center; margin-top: 10px; font-size: .72rem; }
   .vs__scope strong { display: inline; font: inherit; font-weight: 600; }
