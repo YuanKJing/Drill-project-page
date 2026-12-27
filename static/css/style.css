@@ -383,7 +383,9 @@ td b { font-weight: 700; }
   #vs-robodojo .vs__plot { min-width: 648px; --gap: 8px; }
   #vs-robodojo .vs__plot span { font-size: .76rem; }
 }
-#behavior-1k, #robodojo { scroll-margin-top: 8rem; }
+#behavior-1k, #robodojo, #robocasa365, #robocasa-gr1 { scroll-margin-top: 8rem; }
+:is(#vs-robocasa365, #vs-robocasa-gr1) .vs__plot { min-width: 576px; --gap: 12px; }
+:is(#vs-robocasa365, #vs-robocasa-gr1) .vs__plot span { text-wrap: balance; font-size: .84rem; }
 #behavior-1k-overview, #robodojo-overview { scroll-margin-top: 11rem; }
 #by-behavior, #by-robodojo { --head: 54px; --h: 240px; position: relative; }
 .vs__scope { position: absolute; z-index: 1; top: 12px; left: 14px; font-size: .82rem; line-height: 1.6; color: var(--mute); pointer-events: none; }
@@ -490,8 +492,9 @@ td b { font-weight: 700; }
   .vs__scope strong::after { content: " · "; }
   @media (max-width: 450px) {
     .vs__subs { justify-content: center; row-gap: 4px; }
-    .vs__tabs { display: grid; grid-template-columns: 1.2fr 1fr; }
+    .vs__tabs { display: grid; grid-template-columns: 1fr 1fr; }
     .vs__tabs .vs__tab { padding-inline: .32em; }
+    #robocasa365, #robocasa-gr1 { font-size: .78rem; padding-inline: .15em; }
     @media (max-width: 360px) { .vs__tabs { grid-template-columns: 1fr; } }
     .vs__tab[aria-controls="vs-overview"], #behavior-1k, #robodojo { grid-column: 1 / -1; }
     #behavior-1k-overview, #robodojo-overview { flex-basis: 100%; }

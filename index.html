@@ -20,7 +20,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7a80a'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/style.css?v=d7fc7700">
+<link rel="stylesheet" href="static/css/style.css?v=994b5f26">
 <link rel="stylesheet" href="static/css/method.css?v=acd7ecbd">
 <link rel="stylesheet" href="static/css/xmas.css?v=0f8db18e">
 </head>
@@ -519,6 +519,8 @@
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="behavior-1k" aria-controls="vs-behavior" data-metric="Q-score (%)">BEHAVIOR-1K Hard Subset by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robodojo" aria-controls="vs-robodojo" data-metric="Score (%)">RoboDojo Hard Subset by task</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robocasa365" aria-controls="vs-robocasa365">RoboCasa365 by task</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robocasa-gr1" aria-controls="vs-robocasa-gr1">RoboCasa-GR1 by task</button>
           </div>
           <div id="vs-overview" role="tabpanel" aria-label="Overview">
             <div class="vs__row vs__subs" role="tablist" aria-label="Benchmark">
@@ -736,6 +738,68 @@
                   <i style="--v:100" data-work="RAX" tabindex="0" role="img" aria-label="Pour by language, RAX 100%"><b>100</b></i>
                   <i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Pour by language, Drill 100%"><b>100</b></i>
                 </div><span>Pour by language</span></li>
+              </ol>
+            </div>
+          </div>
+          <div id="vs-robocasa365" role="tabpanel" aria-labelledby="robocasa365" hidden>
+            <p class="vs__row vs__legend"><span><i></i>RAX</span><span><i class="is-drill"></i>Drill</span></p>
+            <div class="vs__panel" role="region" aria-label="RoboCasa365 success rates by task, 50 trials per method per task" tabindex="0">
+              <ol class="vs__plot vs__plot--few" style="--n:6">
+                <li class="is-win" style="--i:0"><div>
+                  <i style="--v:8" data-work="RAX" tabindex="0" role="img" aria-label="Pack identical lunches, RAX 8%"><b>8</b></i>
+                  <i class="is-drill" style="--v:18" data-work="Drill" tabindex="0" role="img" aria-label="Pack identical lunches, Drill 18%"><b>18</b></i>
+                </div><span>Pack identical lunches</span></li>
+                <li class="is-win" style="--i:1"><div>
+                  <i style="--v:48" data-work="RAX" tabindex="0" role="img" aria-label="Load dishwasher, RAX 48%"><b>48</b></i>
+                  <i class="is-drill" style="--v:80" data-work="Drill" tabindex="0" role="img" aria-label="Load dishwasher, Drill 80%"><b>80</b></i>
+                </div><span>Load dishwasher</span></li>
+                <li class="is-win" style="--i:2"><div>
+                  <i style="--v:86" data-work="RAX" tabindex="0" role="img" aria-label="Stack bowls in cabinet, RAX 86%"><b>86</b></i>
+                  <i class="is-drill" style="--v:96" data-work="Drill" tabindex="0" role="img" aria-label="Stack bowls in cabinet, Drill 96%"><b>96</b></i>
+                </div><span>Stack bowls in cabinet</span></li>
+                <li class="is-win" style="--i:3"><div>
+                  <i style="--v:28" data-work="RAX" tabindex="0" role="img" aria-label="Steam in microwave, RAX 28%"><b>28</b></i>
+                  <i class="is-drill" style="--v:62" data-work="Drill" tabindex="0" role="img" aria-label="Steam in microwave, Drill 62%"><b>62</b></i>
+                </div><span>Steam in microwave</span></li>
+                <li class="is-win" style="--i:4"><div>
+                  <i style="--v:68" data-work="RAX" tabindex="0" role="img" aria-label="Get toasted bread, RAX 68%"><b>68</b></i>
+                  <i class="is-drill" style="--v:74" data-work="Drill" tabindex="0" role="img" aria-label="Get toasted bread, Drill 74%"><b>74</b></i>
+                </div><span>Get toasted bread</span></li>
+                <li style="--i:5"><div>
+                  <i style="--v:38" data-work="RAX" tabindex="0" role="img" aria-label="Prepare coffee, RAX 38%"><b>38</b></i>
+                  <i class="is-drill" style="--v:18" data-work="Drill" tabindex="0" role="img" aria-label="Prepare coffee, Drill 18%"><b>18</b></i>
+                </div><span>Prepare coffee</span></li>
+              </ol>
+            </div>
+          </div>
+          <div id="vs-robocasa-gr1" role="tabpanel" aria-labelledby="robocasa-gr1" hidden>
+            <p class="vs__row vs__legend"><span><i></i>RAX</span><span><i class="is-drill"></i>Drill</span></p>
+            <div class="vs__panel" role="region" aria-label="RoboCasa-GR1 success rates by task, 20 trials per method per task" tabindex="0">
+              <ol class="vs__plot vs__plot--few" style="--n:6">
+                <li style="--i:0"><div>
+                  <i style="--v:80" data-work="RAX" tabindex="0" role="img" aria-label="Cup to drawer, RAX 80%"><b>80</b></i>
+                  <i class="is-drill" style="--v:65" data-work="Drill" tabindex="0" role="img" aria-label="Cup to drawer, Drill 65%"><b>65</b></i>
+                </div><span>Cup to drawer</span></li>
+                <li style="--i:1"><div>
+                  <i style="--v:95" data-work="RAX" tabindex="0" role="img" aria-label="Can to drawer, RAX 95%"><b>95</b></i>
+                  <i class="is-drill" style="--v:35" data-work="Drill" tabindex="0" role="img" aria-label="Can to drawer, Drill 35%"><b>35</b></i>
+                </div><span>Can to drawer</span></li>
+                <li class="is-win" style="--i:2"><div>
+                  <i style="--v:40" data-work="RAX" tabindex="0" role="img" aria-label="Milk to microwave, RAX 40%"><b>40</b></i>
+                  <i class="is-drill" style="--v:60" data-work="Drill" tabindex="0" role="img" aria-label="Milk to microwave, Drill 60%"><b>60</b></i>
+                </div><span>Milk to microwave</span></li>
+                <li class="is-win" style="--i:3"><div>
+                  <i style="--v:20" data-work="RAX" tabindex="0" role="img" aria-label="Potato to microwave, RAX 20%"><b>20</b></i>
+                  <i class="is-drill" style="--v:75" data-work="Drill" tabindex="0" role="img" aria-label="Potato to microwave, Drill 75%"><b>75</b></i>
+                </div><span>Potato to microwave</span></li>
+                <li class="is-win" style="--i:4"><div>
+                  <i style="--v:55" data-work="RAX" tabindex="0" role="img" aria-label="Wine to cabinet, RAX 55%"><b>55</b></i>
+                  <i class="is-drill" style="--v:60" data-work="Drill" tabindex="0" role="img" aria-label="Wine to cabinet, Drill 60%"><b>60</b></i>
+                </div><span>Wine to cabinet</span></li>
+                <li style="--i:5"><div>
+                  <i style="--v:70" data-work="RAX" tabindex="0" role="img" aria-label="Bottle to cabinet, RAX 70%"><b>70</b></i>
+                  <i class="is-drill" style="--v:70" data-work="Drill" tabindex="0" role="img" aria-label="Bottle to cabinet, Drill 70%"><b>70</b></i>
+                </div><span>Bottle to cabinet</span></li>
               </ol>
             </div>
           </div>
