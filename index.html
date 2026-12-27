@@ -519,6 +519,7 @@
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="behavior-1k" aria-controls="vs-behavior" data-metric="Q-score (%)">BEHAVIOR-1K Hard Subset by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robodojo" aria-controls="vs-robodojo" data-metric="Score (%)">RoboDojo Hard Subset by task</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" id="humanoidarena" aria-controls="vs-humanoidarena" data-metric="Success rate (%) · 32 rollouts" style="grid-column: 1 / -1">HumanoidArena by task</button>
             <!--
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robocasa365" aria-controls="vs-robocasa365">RoboCasa365 by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robocasa-gr1" aria-controls="vs-robocasa-gr1">RoboCasa-GR1 by task</button>
@@ -726,6 +727,41 @@
                   <i style="--v:100" data-work="RAX" tabindex="0" role="img" aria-label="Pour by language, RAX 100%"><b>100</b></i>
                   <i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Pour by language, Drill 100%"><b>100</b></i>
                 </div><span>Pour by language</span></li>
+              </ol>
+            </div>
+          </div>
+          <div id="vs-humanoidarena" role="tabpanel" aria-labelledby="humanoidarena" hidden>
+            <p class="vs__row vs__legend"><span><i></i>RAX 80.7%</span><span><i class="is-drill"></i>Drill 83.3%</span></p>
+            <div class="vs__panel" role="region" aria-label="HumanoidArena success rates by task at 32 rollouts" tabindex="0">
+              <ol class="vs__plot vs__plot--few" style="--n:7">
+                <li style="--i:0"><div>
+                  <i style="--v:98.3" data-work="RAX" tabindex="0" role="img" aria-label="Football, RAX 98.3%"><b>98.3</b></i>
+                  <i class="is-drill" style="--v:98.3" data-work="Drill" tabindex="0" role="img" aria-label="Football, Drill 98.3%"><b>98.3</b></i>
+                </div><span>Football</span></li>
+                <li style="--i:1"><div>
+                  <i style="--v:25.0" data-work="RAX" tabindex="0" role="img" aria-label="DoubleDesk, RAX 25.0%"><b>25.0</b></i>
+                  <i class="is-drill" style="--v:20.0" data-work="Drill" tabindex="0" role="img" aria-label="DoubleDesk, Drill 20.0%"><b>20.0</b></i>
+                </div><span>DoubleDesk</span></li>
+                <li class="is-win" style="--i:2"><div>
+                  <i style="--v:51.7" data-work="RAX" tabindex="0" role="img" aria-label="Pick &amp; Place Box, RAX 51.7%"><b>51.7</b></i>
+                  <i class="is-drill" style="--v:91.7" data-work="Drill" tabindex="0" role="img" aria-label="Pick &amp; Place Box, Drill 91.7%"><b>91.7</b></i>
+                </div><span>Pick &amp; Place Box</span></li>
+                <li style="--i:3"><div>
+                  <i style="--v:100" data-work="RAX" tabindex="0" role="img" aria-label="OpenDoor, RAX 100%"><b>100</b></i>
+                  <i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="OpenDoor, Drill 100%"><b>100</b></i>
+                </div><span>OpenDoor</span></li>
+                <li class="is-win" style="--i:4"><div>
+                  <i style="--v:96.7" data-work="RAX" tabindex="0" role="img" aria-label="SitSofa, RAX 96.7%"><b>96.7</b></i>
+                  <i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="SitSofa, Drill 100%"><b>100</b></i>
+                </div><span>SitSofa</span></li>
+                <li style="--i:5"><div>
+                  <i style="--v:100" data-work="RAX" tabindex="0" role="img" aria-label="Boxing, RAX 100%"><b>100</b></i>
+                  <i class="is-drill" style="--v:85.0" data-work="Drill" tabindex="0" role="img" aria-label="Boxing, Drill 85.0%"><b>85.0</b></i>
+                </div><span>Boxing</span></li>
+                <li style="--i:6"><div>
+                  <i style="--v:93.3" data-work="RAX" tabindex="0" role="img" aria-label="VisNavi, RAX 93.3%"><b>93.3</b></i>
+                  <i class="is-drill" style="--v:88.3" data-work="Drill" tabindex="0" role="img" aria-label="VisNavi, Drill 88.3%"><b>88.3</b></i>
+                </div><span>VisNavi</span></li>
               </ol>
             </div>
           </div>
