@@ -353,7 +353,7 @@ tbody tr:last-child { border-bottom: 0; }
 .num { text-align: right; }
 td b { font-weight: 700; }
 /* success rates as bars growing from the baseline: under Overview one bar per method and a small tab per benchmark, by task a pair of bars (RAX, then Drill) */
-.vs { --h: 270px; --head: 34px; --ink: #222; --mute: #606060; --rule: #e3e3e3; position: relative; color: var(--ink); }
+.vs { --h: 270px; --head: 34px; position: relative; }
 .vs__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .vs__tab { padding: .56em .95em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; transition: background-color .2s, border-color .2s, color .2s; }
 .vs__tab:hover { border-color: var(--ink); }
@@ -362,13 +362,13 @@ td b { font-weight: 700; }
 .vs__subs { gap: 4px; }
 .vs__sub { padding: .45em .85em; font-size: .92rem; font-weight: 600; line-height: 1.25; color: var(--mute); background: none; border: 0; border-radius: 999px; transition: background-color .2s, color .2s; }
 .vs__sub:hover { color: var(--ink); }
-.vs__sub.is-on { color: var(--ink); background: #ececec; }
+.vs__sub.is-on { color: var(--drill); background: color-mix(in srgb, var(--drill) 10%, #fff); }
 .vs__legend + .vs__panel { --h: 240px; --head: 64px; }   /* room for the hover card */
 .vs__legend { gap: 22px; font-size: .95rem; font-weight: 600; line-height: 1.2; }
 .vs__legend span { display: inline-flex; align-items: center; gap: 8px; }
-.vs__legend i { width: 14px; height: 14px; border-radius: 4px; background: #d8d8d8; }
+.vs__legend i { width: 14px; height: 14px; border-radius: 4px; background: rgb(223 228 240 / 82%); }
 .vs__legend .is-drill, .vs__plot .is-drill { background: linear-gradient(180deg, #a045e9, #2e8cf2 52%, #11b8a4); }
-.vs__panel { min-height: calc(var(--h) + var(--head) + 64px); overflow-x: auto; scrollbar-width: thin; scrollbar-color: #ccc transparent; }
+.vs__panel { min-height: calc(var(--h) + var(--head) + 64px); overflow-x: auto; scrollbar-width: thin; scrollbar-color: #c9cfdf transparent; }
 .vs__panel[hidden] { display: none; }
 .vs__panel.is-more { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
 .vs__plot { --gap: 18px; --bar: 64px; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0 0 6px; list-style: none; }
@@ -379,7 +379,7 @@ td b { font-weight: 700; }
 #vs-robodojo .vs__plot { min-width: 710px; --gap: 12px; }
 #vs-robodojo .vs__plot span { text-wrap: balance; font-size: .81rem; letter-spacing: -.01em; margin-inline: -4px; }
 .vs__plot [data-work] { cursor: help; }
-.vs__plot--works i:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.vs__plot--works i:focus-visible { outline: 2px solid var(--drill); outline-offset: 3px; }
 .vs__plot--works:not(:has(i:hover, .is-me span:hover)) li { opacity: 1; }
 @media (max-width: 840px) {
   #vs-robodojo .vs__plot { min-width: 648px; --gap: 8px; }
@@ -400,12 +400,12 @@ td b { font-weight: 700; }
 .vs__plot--works li span { display: inline-flex; align-items: center; gap: 6px; font-size: .95rem; font-weight: 600; }
 .vs__plot--works img { width: 22px; height: 22px; }
 /* the dotted field and the baseline run behind all the groups */
-.vs__plot::before { content: ""; position: absolute; inset: 0 0 auto; box-sizing: content-box; height: calc(var(--h) + var(--head)); border-bottom: 1.5px solid var(--ink); background: radial-gradient(#d9d9d9 1px, transparent 1.3px) 0 100% / 14px 14px; }
+.vs__plot::before { content: ""; position: absolute; inset: 0 0 auto; box-sizing: content-box; height: calc(var(--h) + var(--head)); border-bottom: 1.5px solid var(--ink); background: radial-gradient(#d3d9e8 1px, transparent 1.3px) 0 100% / 14px 14px; }
 .vs__plot li { position: relative; min-width: 0; text-align: center; transition: opacity .25s; }
 .vs__plot:hover li:not(:hover) { opacity: .35; }
 .vs__plot div { display: flex; align-items: flex-end; justify-content: center; gap: 8px; height: calc(var(--h) + var(--head)); }
 .vs__plot--dense div { gap: 4px; }
-.vs__plot i { --d: calc(min(var(--i), 14) * 35ms); position: relative; width: min(44%, var(--bar)); height: calc(var(--h) * var(--v) / 100); border-radius: 7px 7px 0 0; background: #d8d8d8; transition: height .8s cubic-bezier(.2, .8, .2, 1) var(--d); }
+.vs__plot i { --d: calc(min(var(--i), 14) * 35ms); position: relative; width: min(44%, var(--bar)); height: calc(var(--h) * var(--v) / 100); border-radius: 7px 7px 0 0; background: rgb(223 228 240 / 82%); transition: height .8s cubic-bezier(.2, .8, .2, 1) var(--d); }
 .vs__plot--dense i { border-radius: 5px 5px 0 0; }
 .vs__plot--one i { width: min(72%, 56px); }
 .vs__plot .is-drill { --d: calc(min(var(--i), 14) * 35ms + 90ms); box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--drill) 75%, transparent); }
@@ -431,7 +431,6 @@ td b { font-weight: 700; }
 .vs__tip { --arrow: 50%; position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; padding: .5em .85em; font-size: 1.02rem; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 30px -10px rgba(24, 32, 64, .28); opacity: 0; pointer-events: none; transition: opacity .15s; }
 .vs__tip.is-on { opacity: 1; }
 .vs__tip img { width: 26px; height: 26px; object-fit: contain; border-radius: 5px; }
-.vs__tip img:not([src$="/drill.svg"]) { filter: grayscale(1); }
 .vs__tip img + span { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--rule); }
 .vs__tip::after { content: ""; position: absolute; left: var(--arrow); bottom: -6px; width: 10px; height: 10px; margin-left: -5px; background: inherit; border: solid var(--rule); border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .motion .vs:not(.is-in) .vs__plot i { height: 0; }
@@ -755,7 +754,7 @@ td b { font-weight: 700; }
 .ltime__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; margin: -4px 0 6px; }
 .ltime__legend { display: flex; gap: 22px; margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.2; }
 .ltime__legend span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.ltime__legend i { width: 14px; height: 14px; border-radius: 4px; background: #d8d8d8; }
+.ltime__legend i { width: 14px; height: 14px; border-radius: 4px; background: rgb(223 228 240 / 82%); }
 .ltime__legend .is-drill, .ltime__bar.is-drill { background-image: linear-gradient(90deg, #11b8a4, #2e8cf2 52%, #a045e9); }
 .ltime { margin: 0; padding: 0 0 4px; list-style: none; }
 .ltime li { display: grid; grid-template-columns: 246px minmax(0, 1fr) 92px 94px; align-items: center; gap: 6px clamp(12px, 2.2vw, 26px); padding: 12px 0; border-top: 1px solid var(--rule); }
@@ -764,7 +763,7 @@ td b { font-weight: 700; }
 .ltime__task b { display: block; font: 700 1rem/1.25 var(--tight); letter-spacing: -.01em; }
 .ltime__task small { display: block; margin-top: 2px; font-size: .82rem; color: var(--mute); }
 .ltime__bars { position: relative; align-self: stretch; display: grid; align-content: center; gap: 6px; min-width: 0; padding-right: 3.6em; }
-.ltime__bar { position: relative; display: block; height: 20px; width: calc(var(--v) / var(--max) * 100%); min-width: 4px; border-radius: 0 6px 6px 0; background-color: #d8d8d8; }
+.ltime__bar { position: relative; display: block; height: 20px; width: calc(var(--v) / var(--max) * 100%); min-width: 4px; border-radius: 0 6px 6px 0; background-color: rgb(223 228 240 / 82%); }
 .ltime__bar.is-drill { background-color: transparent; background-size: calc(var(--end, var(--v)) / var(--v) * 100%) 100%; box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--drill) 70%, transparent); }
 .ltime__bar b { position: absolute; left: 100%; top: 50%; transform: translate(8px, -50%); transform-origin: 8px 50%; font: 600 .86rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
 .ltime__bar.is-drill b { font-weight: 800; color: var(--ink); }
