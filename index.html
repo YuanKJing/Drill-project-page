@@ -521,7 +521,6 @@
             <button type="button" class="vs__tab is-on" role="tab" aria-selected="true" aria-controls="vs-overview">Overview</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-robotwin">RoboTwin 2.0 by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="dexjoco" aria-controls="vs-dexjoco">DexJoCo by task</button>
-            <button type="button" class="vs__tab" role="tab" aria-selected="false" id="behavior-1k" aria-controls="vs-behavior" data-metric="Q-score (%)">BEHAVIOR-1K Hard Subset by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robodojo" aria-controls="vs-robodojo" data-metric="Score (%)">RoboDojo Hard Subset by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="humanoidarena" aria-controls="vs-humanoidarena">HumanoidArena by task</button>
             <!--
@@ -534,7 +533,6 @@
               <button type="button" class="vs__sub is-on" role="tab" aria-selected="true" aria-controls="by-robotwin">RoboTwin 2.0</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-libero">LIBERO-10</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" id="dexjoco-overview" aria-controls="by-dexjoco">DexJoCo</button>
-              <button type="button" class="vs__sub" role="tab" aria-selected="false" id="behavior-1k-overview" aria-controls="by-behavior" data-metric="Q-score (%)">BEHAVIOR-1K Hard Subset</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" id="robodojo-overview" aria-controls="by-robodojo" data-metric="Score (%)">RoboDojo Hard Subset</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" id="humanoidarena-overview" aria-controls="by-humanoidarena">HumanoidArena</button>
             </div>
@@ -583,20 +581,6 @@
                 <li style="--i:11"><div><i style="--v:40.2"><b>40.2</b></i></div><span><a href="https://arxiv.org/abs/2503.14734">GR00T N1.5</a></span></li>
                 <li style="--i:12"><div><i style="--v:35.5"><b>35.5</b></i></div><span><a href="https://arxiv.org/abs/2304.13705">ACT</a></span></li>
               </ol>
-            </div>
-            <!-- Baselines: RAX, Table 3. Drill: mean of the 60 test Q-scores in data/behavior-1k/formal.csv. -->
-            <div class="vs__panel" id="by-behavior" role="tabpanel" aria-labelledby="behavior-1k-overview" hidden>
-              <ol class="vs__plot vs__plot--one vs__plot--works" style="--n:3">
-                <li class="is-me" style="--i:0">
-                  <div><i class="is-drill" style="--v:90.56" data-work="Drill" aria-label="Drill, 90.56%" role="img" tabindex="0"><b>90.56</b></i></div>
-                  <span data-work="Drill"><img src="static/images/prior/drill.svg" width="22" height="22" alt="">Drill</span>
-                </li>
-                <li style="--i:1">
-                  <div><i style="--v:46.5" data-work="RAX" aria-label="RAX, 46.5%" role="img" tabindex="0"><b>46.5</b></i></div></li>
-                <li style="--i:2">
-                  <div><i style="--v:8.2" data-work="RLC" aria-label="RLC, 8.2%" role="img" tabindex="0"><b>8.2</b></i></div></li>
-              </ol>
-              <div class="vs__scope"><strong>6 tasks</strong>60 test episodes</div>
             </div>
             <!-- Equal-weight task means. VPP2 and RAX scores are from RAX Table 2. -->
             <div class="vs__panel" id="by-robodojo" role="tabpanel" aria-labelledby="robodojo-overview" hidden>
@@ -697,20 +681,6 @@
                 <li class="is-win" style="--i:8"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Assembly, RAX (32), 72%" style="--v:72"><b>72</b></i><i class="is-drill" data-work="Drill (32)" tabindex="0" role="img" aria-label="Assembly, Drill (32), 100%" style="--v:100"><b>100</b></i></div><span>Assembly</span></li>
                 <li class="is-win" style="--i:9"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Fold Glasses, RAX (32), 93.3%" style="--v:93.3"><b>93.3</b></i><i class="is-drill" data-work="Drill (32)" tabindex="0" role="img" aria-label="Fold Glasses, Drill (32), 99.3%" style="--v:99.3"><b>99.3</b></i></div><span>Fold Glasses</span></li>
                 <li style="--i:10"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Pinch Tongs, RAX (32), 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill (32)" tabindex="0" role="img" aria-label="Pinch Tongs, Drill (32), 98.7%" style="--v:98.7"><b>98.7</b></i></div><span>Pinch Tongs</span></li>
-              </ol>
-            </div>
-          </div>
-          <!-- Each Drill bar uses test_mean_q_pct in data/behavior-1k/summary.csv. -->
-          <div id="vs-behavior" role="tabpanel" aria-label="BEHAVIOR-1K Hard Subset by task" hidden>
-            <p class="vs__row vs__legend"><span><i></i>Prior SOTA</span><span><i class="is-drill"></i>Drill</span></p>
-            <div class="vs__panel" role="region" aria-label="BEHAVIOR-1K Hard Subset by task, Q-score: prior SOTA, then Drill" tabindex="0">
-              <ol class="vs__plot vs__plot--few" style="--n:6">
-                <li class="is-win" style="--i:0"><div><i style="--v:40" data-work="RAX" tabindex="0" role="img" aria-label="Clearing Food, RAX 40.0%"><b>40.0</b></i><i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Clearing Food, Drill 100%"><b>100</b></i></div><span>Clearing Food</span></li>
-                <li class="is-win" style="--i:1"><div><i style="--v:26.7" data-work="RAX" tabindex="0" role="img" aria-label="Boxing Books, RAX 26.7%"><b>26.7</b></i><i class="is-drill" style="--v:63.3" data-work="Drill" tabindex="0" role="img" aria-label="Boxing Books, Drill 63.3%"><b>63.3</b></i></div><span>Boxing Books</span></li>
-                <li class="is-win" style="--i:2"><div><i style="--v:9" data-work="RAX" tabindex="0" role="img" aria-label="Getting Organized, RAX 9.0%"><b>9.0</b></i><i class="is-drill" style="--v:80" data-work="Drill" tabindex="0" role="img" aria-label="Getting Organized, Drill 80%"><b>80</b></i></div><span>Getting Organized</span></li>
-                <li class="is-win" style="--i:3"><div><i style="--v:75" data-work="RAX" tabindex="0" role="img" aria-label="Sorting Items, RAX 75.0%"><b>75.0</b></i><i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Sorting Items, Drill 100%"><b>100</b></i></div><span>Sorting Items</span></li>
-                <li class="is-win" style="--i:4"><div><i style="--v:28.2" data-work="RAX" tabindex="0" role="img" aria-label="Clean Up Desk, RAX 28.2%"><b>28.2</b></i><i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Clean Up Desk, Drill 100%"><b>100</b></i></div><span>Clean Up Desk</span></li>
-                <li style="--i:5"><div><i style="--v:100" data-work="RAX" tabindex="0" role="img" aria-label="Loading the Car, RAX 100%"><b>100</b></i><i class="is-drill" style="--v:100" data-work="Drill" tabindex="0" role="img" aria-label="Loading the Car, Drill 100%"><b>100</b></i></div><span>Loading the Car</span></li>
               </ol>
             </div>
           </div>
