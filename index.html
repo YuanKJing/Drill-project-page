@@ -520,7 +520,7 @@
           <div class="vs__tabs" role="tablist" aria-label="Results">
             <button type="button" class="vs__tab is-on" role="tab" aria-selected="true" aria-controls="vs-overview">Overview</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-robotwin">RoboTwin 2.0 by task</button>
-            <button type="button" class="vs__tab" role="tab" aria-selected="false" aria-controls="vs-dexjoco">DexJoCo by task</button>
+            <button type="button" class="vs__tab" role="tab" aria-selected="false" id="dexjoco" aria-controls="vs-dexjoco">DexJoCo by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="behavior-1k" aria-controls="vs-behavior" data-metric="Q-score (%)">BEHAVIOR-1K Hard Subset by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="robodojo" aria-controls="vs-robodojo" data-metric="Score (%)">RoboDojo Hard Subset by task</button>
             <button type="button" class="vs__tab" role="tab" aria-selected="false" id="humanoidarena" aria-controls="vs-humanoidarena">HumanoidArena by task</button>
@@ -533,7 +533,7 @@
             <div class="vs__row vs__subs" role="tablist" aria-label="Benchmark">
               <button type="button" class="vs__sub is-on" role="tab" aria-selected="true" aria-controls="by-robotwin">RoboTwin 2.0</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-libero">LIBERO-10</button>
-              <button type="button" class="vs__sub" role="tab" aria-selected="false" aria-controls="by-dexjoco">DexJoCo</button>
+              <button type="button" class="vs__sub" role="tab" aria-selected="false" id="dexjoco-overview" aria-controls="by-dexjoco">DexJoCo</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" id="behavior-1k-overview" aria-controls="by-behavior" data-metric="Q-score (%)">BEHAVIOR-1K Hard Subset</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" id="robodojo-overview" aria-controls="by-robodojo" data-metric="Score (%)">RoboDojo Hard Subset</button>
               <button type="button" class="vs__sub" role="tab" aria-selected="false" id="humanoidarena-overview" aria-controls="by-humanoidarena">HumanoidArena</button>
@@ -679,21 +679,22 @@
               </ol>
             </div>
           </div>
+          <!-- RAX Table 5, fixed 32 exploration episodes, matching the DexJoCo overview. -->
           <div id="vs-dexjoco" role="tabpanel" aria-label="DexJoCo by task" hidden>
             <p class="vs__row vs__legend"><span><i></i>Prior SOTA</span><span><i class="is-drill"></i>Drill</span></p>
-            <div class="vs__panel" role="region" aria-label="DexJoCo by task: prior SOTA, then Drill" tabindex="0">
+            <div class="vs__panel" role="region" aria-label="DexJoCo by task, RAX with 32 exploration episodes followed by Drill" tabindex="0">
               <ol class="vs__plot vs__plot--dense" style="--n:11">
-                <li style="--i:0"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Click Mouse</span><em>RAX</em></li>
-                <li style="--i:1"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Unlock iPad</span><em>RAX</em></li>
-                <li style="--i:2"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:100"><b>100</b></i></div><span>Hammer Nail</span><em>RAX</em></li>
-                <li style="--i:3"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:99.3"><b>99.3</b></i></div><span>Hanoi</span><em>RAX</em></li>
-                <li style="--i:4"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:98"><b>98.0</b></i></div><span>Pick Bucket</span><em>RAX</em></li>
-                <li style="--i:5"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:94"><b>94.0</b></i></div><span>Photo</span><em>RAX</em></li>
-                <li style="--i:6"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:91.3"><b>91.3</b></i></div><span>Fold Glasses</span><em>RAX</em></li>
-                <li style="--i:7"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:89.3"><b>89.3</b></i></div><span>Microwave Cook</span><em>RAX</em></li>
-                <li style="--i:8"><div><i style="--v:100"><b>100</b></i><i class="is-drill" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span><em>RAX</em></li>
-                <li style="--i:9"><div><i style="--v:99.3"><b>99.3</b></i><i class="is-drill" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span><em>RAX</em></li>
-                <li style="--i:10"><div><i style="--v:96"><b>96.0</b></i><i class="is-drill" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span><em>RAX</em></li>
+                <li style="--i:0"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Click Mouse, RAX after 32 exploration episodes, 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Click Mouse, Drill 100%" style="--v:100"><b>100</b></i></div><span>Click Mouse</span></li>
+                <li style="--i:1"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Unlock iPad, RAX after 32 exploration episodes, 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Unlock iPad, Drill 100%" style="--v:100"><b>100</b></i></div><span>Unlock iPad</span></li>
+                <li style="--i:2"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Hammer Nail, RAX after 32 exploration episodes, 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Hammer Nail, Drill 100%" style="--v:100"><b>100</b></i></div><span>Hammer Nail</span></li>
+                <li style="--i:3"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Hanoi, RAX after 32 exploration episodes, 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Hanoi, Drill 99.3%" style="--v:99.3"><b>99.3</b></i></div><span>Hanoi</span></li>
+                <li style="--i:4"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Pick Bucket, RAX after 32 exploration episodes, 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Pick Bucket, Drill 98%" style="--v:98"><b>98.0</b></i></div><span>Pick Bucket</span></li>
+                <li style="--i:5"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Photo, RAX after 32 exploration episodes, 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Photo, Drill 94%" style="--v:94"><b>94.0</b></i></div><span>Photo</span></li>
+                <li style="--i:6"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Fold Glasses, RAX after 32 exploration episodes, 93.3%" style="--v:93.3"><b>93.3</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Fold Glasses, Drill 91.3%" style="--v:91.3"><b>91.3</b></i></div><span>Fold Glasses</span></li>
+                <li style="--i:7"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Microwave Cook, RAX after 32 exploration episodes, 99.3%" style="--v:99.3"><b>99.3</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Microwave Cook, Drill 89.3%" style="--v:89.3"><b>89.3</b></i></div><span>Microwave Cook</span></li>
+                <li style="--i:8"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Pinch Tongs, RAX after 32 exploration episodes, 100%" style="--v:100"><b>100</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Pinch Tongs, Drill 84.7%" style="--v:84.7"><b>84.7</b></i></div><span>Pinch Tongs</span></li>
+                <li style="--i:9"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Water Plant, RAX after 32 exploration episodes, 99.3%" style="--v:99.3"><b>99.3</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Water Plant, Drill 76.7%" style="--v:76.7"><b>76.7</b></i></div><span>Water Plant</span></li>
+                <li style="--i:10"><div><i data-work="RAX (32)" tabindex="0" role="img" aria-label="Assembly, RAX after 32 exploration episodes, 72%" style="--v:72"><b>72.0</b></i><i class="is-drill" data-work="Drill" tabindex="0" role="img" aria-label="Assembly, Drill 71.3%" style="--v:71.3"><b>71.3</b></i></div><span>Assembly</span></li>
               </ol>
             </div>
           </div>
