@@ -69,6 +69,13 @@
     });
     var tryPlay = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
 
+    // a recording that only exists as a time-lapse (data-lapse="10") starts at 10×, and the speed buttons say so
+    var speeds = function () {
+      var k = +(robots[Math.max(open, 0)].clip.dataset.lapse || 1);
+      speedBtns.forEach(function (b) { b.textContent = b.dataset.speed * k + '×'; });
+      bots.classList.toggle('is-lapse', k > 1);
+    };
+
     var place = function () {
       var W = 11.5, G = 1.1, B = 74.8, V = 15, H = 2, D = 56.25, n = robots.length;
       robots.forEach(function (r, i) {
@@ -127,6 +134,7 @@
       place();
       if (deck.hidden) {
         decks.forEach(function (d) { d.hidden = d !== deck; });
+        speeds();
         r.video.playbackRate = speed / r.sourceSpeed;
         if (!calm && deck.animate) {
           var h2 = decksBox.offsetHeight;
@@ -162,6 +170,7 @@
           r.clip.classList.remove('is-on'); r.clip.removeAttribute('aria-current'); r.clip.style.removeProperty('--p');
           clip.classList.add('is-on'); clip.setAttribute('aria-current', 'true');
           r.clip = clip;
+          speeds();
           r.video.poster = clip.dataset.poster;
           var now = $('.deck__clip', decks[i]);
           $('b', now).textContent = clip.dataset.title;
