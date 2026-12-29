@@ -423,8 +423,6 @@ td b { font-weight: 700; }
 .vs__plot--one .is-me span { font-weight: 700; color: var(--drill); }
 .vs__plot--one :is(li:first-child span, li:last-child span) { margin-inline: 0; }
 .vs__plot sub { font-size: .72em; line-height: 0; }
-.vs__plot a { color: inherit; text-decoration-line: none; }
-.vs__plot a:hover { text-decoration-line: underline; }
 .vs__plot--dense li:first-child span { margin-left: 0; }
 .vs__plot--dense li:last-child span { margin-right: 0; }
 .vs__plot em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
