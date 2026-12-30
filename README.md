@@ -30,5 +30,5 @@ Open [localhost:4317](http://localhost:4317). The server supports HTTP range req
 
 ## Credits
 
-- Music in the overview film: "Voltaic" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The opening hits in the overview film are an excerpt from "Voltaic" by Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Fonts: EB Garamond, Inter, Inter Tight and JetBrains Mono, under the SIL Open Font License 1.1 (license texts in `static/fonts/`).
